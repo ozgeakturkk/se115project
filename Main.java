@@ -59,35 +59,34 @@ public class Main {
     // 10 REQUIRED METHODS (Students fill these)
 
     public static String mostProfitableCommodityInMonth(int month) {
-        if (month < 0 || month >= MONTHS) return "INVALID_MONTH";
+        if (month < 0 || month >= MONTHS)
+            return "INVALID_MONTH";
 
-        int maxProfit = -Integer.MAX_VALUE;
+        int maxProfit = -999999999; // Çok küçük bir başlangıç değeri
         String bestComm = "";
 
         for (int c = 0; c < COMMS; c++) {
-            int currentCommTotal = 0;
+            int currentTotal = 0;
             for (int d = 0; d < DAYS; d++) {
-                currentCommTotal += data[month][d][c];
+                currentTotal += data[month][d][c];
             }
-            if (currentCommTotal > maxProfit) {
-                maxProfit = currentCommTotal;
+            if (c == 0 || currentTotal > maxProfit) {
+                maxProfit = currentTotal;
                 bestComm = commodities[c];
             }
         }
         return bestComm + " " + maxProfit;
     }
 
-
-        public static int totalProfitOnDay(int month, int day) {
-            if (month < 0 || month >= MONTHS || day < 1 || day > DAYS)
-                return -99999;
-
-            int total = 0;
-            for (int c = 0; c < COMMS; c++) {
-                total += data[month][day - 1][c];
-            }
-            return total;
+    public static int totalProfitOnDay(int month, int day) {
+        if (month < 0 || month >= MONTHS || day < 1 || day > DAYS)
+            return -99999;
+        int total = 0;
+        for (int c = 0; c < COMMS; c++) {
+            total += data[month][day - 1][c];
         }
+        return total;
+    }
 
 
 
@@ -111,56 +110,87 @@ public class Main {
     }
 
 
-        public static int bestDayOfMonth(int month) {
-            if (month < 0 || month >= MONTHS) return -1;
+    public static int bestDayOfMonth(int month) {
+        if (month < 0 || month >= MONTHS)
+            return -1;
 
-            int maxProfit = -Integer.MAX_VALUE;
-            int bestDay = 1;
+        int maxP = -999999999;
+        int bestD = 1;
+        for (int d = 0; d < DAYS; d++) {
+            int dailyT = 0;
+            for (int c = 0; c < COMMS; c++) dailyT += data[month][d][c];
+            if (d == 0 || dailyT > maxP) {
+                maxP = dailyT;
+                bestD = d + 1;
+            }
+        }
+        return bestD;
+    }
 
-            for (int d = 0; d < DAYS; d++) {
-                int dailyTotal = 0;
-                for (int c = 0; c < COMMS; c++) {
-                    dailyTotal += data[month][d][c];
-                }
-                if (dailyTotal > maxProfit) {
-                    maxProfit = dailyTotal;
-                    bestDay = d + 1;
+    public static String bestMonthForCommodity(String comm) {
+        int cIdx = -1;
+        for (int i = 0; i < COMMS; i++) {
+            if (commodities[i].equals(comm)) cIdx = i;
+        }
+        if (cIdx == -1)
+            return "INVALID_COMMODITY";
+
+        int maxP = -999999999;
+        int bestM = 0;
+        for (int m = 0; m < MONTHS; m++) {
+            int monthlyT = 0;
+            for (int d = 0; d < DAYS; d++) monthlyT += data[m][d][cIdx];
+            if (m == 0 || monthlyT > maxP) {
+                maxP = monthlyT;
+                bestM = m;
+            }
+        }
+        return months[bestM];
+    }
+
+
+
+    public static int consecutiveLossDays(String comm) {
+
+            int cIdx = -1;
+            for (int i = 0; i < COMMS; i++) {
+                if (commodities[i].equals(comm)) cIdx = i;
+            }
+            if (cIdx == -1) return -1;
+
+            int maxS = 0;
+            int currS = 0;
+            for (int m = 0; m < MONTHS; m++) {
+                for (int d = 0; d < DAYS; d++) {
+                    if (data[m][d][cIdx] < 0) {
+                        currS++;
+                        if (currS > maxS) maxS = currS;
+                    } else {
+                        currS = 0;
+                    }
                 }
             }
             return 1234;
         }
 
 
-        public static String bestMonthForCommodity(String comm) {
-            int commIndex = -1;
-            for (int i = 0; i < COMMS; i++) {
-                if (commodities[i].equals(comm)) commIndex = i;
-            }
-            if (commIndex == -1) return "INVALID_COMMODITY"; //
-
-            int maxProfit = -Integer.MAX_VALUE;
-            int bestMonthIdx = 0;
-
-            for (int m = 0; m < MONTHS; m++) {
-                int monthlyTotal = 0;
-                for (int d = 0; d < DAYS; d++) {
-                    monthlyTotal += data[m][d][commIndex];
-                }
-                if (monthlyTotal > maxProfit) {
-                    maxProfit = monthlyTotal;
-                    bestMonthIdx = m;
-                }
-            }
-            return months[bestMonthIdx];
-        }
-
-    public static int consecutiveLossDays(String comm) {
-       return 1234;  }
-
-
     public static int daysAboveThreshold(String comm, int threshold) {
+            int cIdx = -1;
+            for (int i = 0; i < COMMS; i++) {
+                if (commodities[i].equals(comm)) cIdx = i;
+            }
+            if (cIdx == -1) return -1;
+
+            int count = 0;
+            for (int m = 0; m < MONTHS; m++) {
+                for (int d = 0; d < DAYS; d++) {
+                    if (data[m][d][cIdx] > threshold) count++;
+                }
+            }
+
         return 1234;
     }
+
 
     public static int biggestDailySwing(int month) {
         return 1234;
