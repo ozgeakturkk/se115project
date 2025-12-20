@@ -15,6 +15,8 @@ public class Main {
     static int[][][] data = new int[MONTHS][DAYS][COMMS];
 
     // REQUIRED METHOD LOAD DATA (Students fill this)
+
+
     public static void loadData() {
         for (int monthIndex = 0; monthIndex < MONTHS; monthIndex++) {
             String filename = "Data_Files/" + months[monthIndex] + ".txt";
@@ -193,15 +195,65 @@ public class Main {
 
 
     public static int biggestDailySwing(int month) {
-        return 1234;
+
+            if (month < 0 || month >= MONTHS)
+                return -99999;
+
+            int maxS = 0;
+            for (int d = 0; d < DAYS - 1; d++) {
+                int t1 = 0, t2 = 0;
+                for (int c = 0; c < COMMS; c++) {
+                    t1 += data[month][d][c];
+                    t2 += data[month][d+1][c];
+                }
+                int diff = t1 - t2;
+                if (diff < 0) diff = -diff;
+                if (diff > maxS) maxS = diff;
+            }
+          return 1234;
     }
 
     public static String compareTwoCommodities(String c1, String c2) {
-        return "DUMMY is better by 1234";
+          int i1 = -1, i2 = -1;
+            for (int i = 0; i < COMMS; i++) {
+                if (commodities[i].equals(c1)) i1 = i;
+                if (commodities[i].equals(c2)) i2 = i;
+            }
+            if (i1 == -1 || i2 == -1)
+                return "INVALID_COMMODITY";
+
+            long s1 = 0, s2 = 0;
+            for (int m = 0; m < MONTHS; m++) {
+                for (int d = 0; d < DAYS; d++) {
+                    s1 += data[m][d][i1];
+                    s2 += data[m][d][i2];
+                }
+            }
+            if (s1 > s2) return c1 + " is better by " + (s1 - s2);
+            if (s2 > s1) return c2 + " is better by " + (s2 - s1);
+
+         return "DUMMY is better by 1234";
     }
 
     public static String bestWeekOfMonth(int month) {
-        return "DUMMY";
+
+            if (month < 0 || month >= MONTHS)
+                return "INVALID_MONTH";
+
+            int maxWeekProfit = 0;
+            int bestWeek = 1;
+            for (int w = 0; w < 4; w++) {
+                int weekTotal = 0;
+                for (int d = w * 7; d < (w + 1) * 7; d++) {
+                    for (int c = 0; c < COMMS; c++) weekTotal += data[month][d][c];
+                }
+                // İlk haftayı (w==0) direkt kabul et, sonrakilerle kıyasla
+                if (w == 0 || weekTotal > maxWeekProfit) {
+                    maxWeekProfit = weekTotal;
+                    bestWeek = w + 1;
+                }
+            }
+            return "DUMMY";
     }
 
     public static void main(String[] args) {
