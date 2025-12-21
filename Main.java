@@ -18,10 +18,11 @@ public class Main {
 
 
     public static void loadData() {
-        for (int monthIndex = 0; monthIndex < MONTHS; monthIndex++) {
-            String filename = "Data_Files/" + months[monthIndex] + ".txt";
 
-            try {
+        for (int monthIndex = 0; monthIndex < MONTHS; monthIndex++) {
+                String filename = "src/Data_Files/" + months[monthIndex] + ".txt";
+
+                try {
                 File file = new File(filename);
                 Scanner reader = new Scanner(file);
 
@@ -60,6 +61,8 @@ public class Main {
     }
     // 10 REQUIRED METHODS (Students fill these)
 
+
+
     public static String mostProfitableCommodityInMonth(int month) {
         if (month < 0 || month >= MONTHS) {
             return "INVALID_MONTH";
@@ -81,6 +84,7 @@ public class Main {
         }
         return commodities[maxIndex] + " " + totals[maxIndex];
     }
+
 
     public static int totalProfitOnDay(int month, int day) {
 
@@ -227,27 +231,48 @@ public class Main {
           return maxSwing;
     }
 
+
+
     public static String compareTwoCommodities(String c1, String c2) {
-          int i1 = -1, i2 = -1;
-            for (int i = 0; i < COMMS; i++) {
-                if (commodities[i].equals(c1)) i1 = i;
-                if (commodities[i].equals(c2)) i2 = i;
-            }
-            if (i1 == -1 || i2 == -1)
-                return "INVALID_COMMODITY";
+        int c1Index = -1;
+        int c2Index = -1;
 
-            long s1 = 0, s2 = 0;
-            for (int m = 0; m < MONTHS; m++) {
-                for (int d = 0; d < DAYS; d++) {
-                    s1 += data[m][d][i1];
-                    s2 += data[m][d][i2];
-                }
-            }
-            if (s1 > s2) return c1 + " is better by " + (s1 - s2);
-            if (s2 > s1) return c2 + " is better by " + (s2 - s1);
+        for (int i = 0; i < COMMS; i++) {
+            if (commodities[i].equals(c1)) c1Index = i;
+            if (commodities[i].equals(c2)) c2Index = i;
+        }
 
-         return "equal";
+        if (c1Index == -1 || c2Index == -1) {
+            return "INVALID_COMMODITY";
+        }
+
+        int c1Total = 0;
+        int c2Total = 0;
+
+        for (int m = 0; m < MONTHS; m++) {
+            for (int d = 0; d < DAYS; d++) {
+                c1Total += data[m][d][c1Index];
+                c2Total += data[m][d][c2Index];
+            }
+        }
+
+        int diff;
+        if (c1Total > c2Total) {
+            diff = c1Total - c2Total;
+        } else {
+            diff = c2Total - c1Total;
+        }
+
+        if (c1Total > c2Total) {
+            return c1 + " is better by " + diff;
+        } else if (c2Total > c1Total) {
+            return c2 + " is better by " + diff;
+        } else {
+            return "Equal";
+        }
     }
+
+
 
     public static String bestWeekOfMonth(int month) {
 
@@ -270,9 +295,12 @@ public class Main {
         return "Week " + bestWeek;
     }
 
+
     public static void main(String[] args) {
         loadData();
-        System.out.println("Data loaded – ready for queries");
+        System.out.println("DATA LOUDED SUCCESSFULLY");
+
+
     }
 }
 
