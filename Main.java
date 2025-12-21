@@ -301,16 +301,5 @@ public class Main {
         loadData();
         System.out.println("DATA LOUDED SUCCESSFULLY");
 
-        System.out.println(mostProfitableCommodityInMonth(0));
-        System.out.println(totalProfitOnDay(0, 1));
-        System.out.println(commodityProfitInRange("Gold", 1, 7));
-        System.out.println(bestDayOfMonth(0));
-        System.out.println(bestMonthForCommodity("Gold"));
-        System.out.println(consecutiveLossDays("Gold"));
-        System.out.println(daysAboveThreshold("Gold", 1000));
-        System.out.println(biggestDailySwing(0));
-        System.out.println(compareTwoCommodities("Gold", "Oil"));
-        System.out.println(bestWeekOfMonth(0));
-
     }
 }
