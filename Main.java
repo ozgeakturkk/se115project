@@ -1,4 +1,4 @@
-// Main.java — Students version
+//Main.java Students version
 import com.sun.source.tree.TryTree;
 
 import java.io.*;
@@ -20,9 +20,10 @@ public class Main {
     public static void loadData() {
 
         for (int monthIndex = 0; monthIndex < MONTHS; monthIndex++) {
-                String filename = "src/Data_Files/" + months[monthIndex] + ".txt";
+            String filename = "Data_Files/" + months[monthIndex] + ".txt";
 
-                try {
+
+            try {
                 File file = new File(filename);
                 Scanner reader = new Scanner(file);
 
@@ -104,21 +105,21 @@ public class Main {
 
     public static int commodityProfitInRange(String commodity, int from, int to) {
 
-            int commIdx = -1;
-            for (int i = 0; i < COMMS; i++) {
-                if (commodities[i].equals(commodity)) commIdx = i;
-            }
-            // Geçersiz emtia veya gün aralığı kontrolü
-            if (commIdx == -1 || from < 1 || to > 28 || from > to)
-                return -99999;
+        int commIdx = -1;
+        for (int i = 0; i < COMMS; i++) {
+            if (commodities[i].equals(commodity)) commIdx = i;
+        }
+        // Geçersiz emtia veya gün aralığı kontrolü
+        if (commIdx == -1 || from < 1 || to > 28 || from > to)
+            return -99999;
 
-            int total = 0;
-            for (int m = 0; m < MONTHS; m++) {
-                for (int d = from - 1; d < to; d++) {
-                    total += data[m][d][commIdx];
-                }
+        int total = 0;
+        for (int m = 0; m < MONTHS; m++) {
+            for (int d = from - 1; d < to; d++) {
+                total += data[m][d][commIdx];
             }
-          return total;
+        }
+        return total;
     }
 
 
@@ -172,41 +173,41 @@ public class Main {
 
     public static int consecutiveLossDays(String comm) {
 
-            int cIdx = -1;
-            for (int i = 0; i < COMMS; i++) {
-                if (commodities[i].equals(comm)) cIdx = i;
-            }
-            if (cIdx == -1) return -1;
+        int cIdx = -1;
+        for (int i = 0; i < COMMS; i++) {
+            if (commodities[i].equals(comm)) cIdx = i;
+        }
+        if (cIdx == -1) return -1;
 
-            int maxStreak = 0;
-            int currStreak = 0;
-            for (int m = 0; m < MONTHS; m++) {
-                for (int d = 0; d < DAYS; d++) {
-                    if (data[m][d][cIdx] < 0) {
-                        currStreak++;
-                        if (currStreak > maxStreak) maxStreak= currStreak;
-                    } else {
-                        currStreak = 0;
-                    }
+        int maxStreak = 0;
+        int currStreak = 0;
+        for (int m = 0; m < MONTHS; m++) {
+            for (int d = 0; d < DAYS; d++) {
+                if (data[m][d][cIdx] < 0) {
+                    currStreak++;
+                    if (currStreak > maxStreak) maxStreak= currStreak;
+                } else {
+                    currStreak = 0;
                 }
             }
-            return maxStreak;
         }
+        return maxStreak;
+    }
 
 
     public static int daysAboveThreshold(String comm, int threshold) {
-            int cIdx = -1;
-            for (int i = 0; i < COMMS; i++) {
-                if (commodities[i].equals(comm)) cIdx = i;
-            }
-            if (cIdx == -1) return -1;
+        int cIdx = -1;
+        for (int i = 0; i < COMMS; i++) {
+            if (commodities[i].equals(comm)) cIdx = i;
+        }
+        if (cIdx == -1) return -1;
 
-            int count = 0;
-            for (int m = 0; m < MONTHS; m++) {
-                for (int d = 0; d < DAYS; d++) {
-                    if (data[m][d][cIdx] > threshold) count++;
-                }
+        int count = 0;
+        for (int m = 0; m < MONTHS; m++) {
+            for (int d = 0; d < DAYS; d++) {
+                if (data[m][d][cIdx] > threshold) count++;
             }
+        }
 
         return count;
     }
@@ -214,21 +215,21 @@ public class Main {
 
     public static int biggestDailySwing(int month) {
 
-            if (month < 0 || month >= MONTHS)
-                return -99999;
+        if (month < 0 || month >= MONTHS)
+            return -99999;
 
-            int maxSwing = 0;
-            for (int d = 0; d < DAYS - 1; d++) {
-                int t1 = 0, t2 = 0;
-                for (int c = 0; c < COMMS; c++) {
-                    t1 += data[month][d][c];
-                    t2 += data[month][d+1][c];
-                }
-                int diff = t1 - t2;
-                if (diff < 0) diff = -diff;
-                if (diff > maxSwing) maxSwing = diff;
+        int maxSwing = 0;
+        for (int d = 0; d < DAYS - 1; d++) {
+            int t1 = 0, t2 = 0;
+            for (int c = 0; c < COMMS; c++) {
+                t1 += data[month][d][c];
+                t2 += data[month][d+1][c];
             }
-          return maxSwing;
+            int diff = t1 - t2;
+            if (diff < 0) diff = -diff;
+            if (diff > maxSwing) maxSwing = diff;
+        }
+        return maxSwing;
     }
 
 
@@ -276,22 +277,22 @@ public class Main {
 
     public static String bestWeekOfMonth(int month) {
 
-            if (month < 0 || month >= MONTHS)
-                return "INVALID_MONTH";
+        if (month < 0 || month >= MONTHS)
+            return "INVALID_MONTH";
 
-            int maxWeekProfit = 0;
-            int bestWeek = 1;
-            for (int w = 0; w < 4; w++) {
-                int weekTotal = 0;
-                for (int d = w * 7; d < (w + 1) * 7; d++) {
-                    for (int c = 0; c < COMMS; c++) weekTotal += data[month][d][c];
-                }
-                // İlk haftayı (w==0) direkt kabul et, sonrakilerle kıyasla
-                if (w == 0 || weekTotal > maxWeekProfit) {
-                    maxWeekProfit = weekTotal;
-                    bestWeek = w + 1;
-                }
+        int maxWeekProfit = 0;
+        int bestWeek = 1;
+        for (int w = 0; w < 4; w++) {
+            int weekTotal = 0;
+            for (int d = w * 7; d < (w + 1) * 7; d++) {
+                for (int c = 0; c < COMMS; c++) weekTotal += data[month][d][c];
             }
+            // İlk haftayı (w==0) direkt kabul et, sonrakilerle kıyasla
+            if (w == 0 || weekTotal > maxWeekProfit) {
+                maxWeekProfit = weekTotal;
+                bestWeek = w + 1;
+            }
+        }
         return "Week " + bestWeek;
     }
 
@@ -300,8 +301,16 @@ public class Main {
         loadData();
         System.out.println("DATA LOUDED SUCCESSFULLY");
 
+        System.out.println(mostProfitableCommodityInMonth(0));
+        System.out.println(totalProfitOnDay(0, 1));
+        System.out.println(commodityProfitInRange("Gold", 1, 7));
+        System.out.println(bestDayOfMonth(0));
+        System.out.println(bestMonthForCommodity("Gold"));
+        System.out.println(consecutiveLossDays("Gold"));
+        System.out.println(daysAboveThreshold("Gold", 1000));
+        System.out.println(biggestDailySwing(0));
+        System.out.println(compareTwoCommodities("Gold", "Oil"));
+        System.out.println(bestWeekOfMonth(0));
 
     }
 }
-
-
